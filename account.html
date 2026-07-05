@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Account — Audioscape</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="bar container">
+    <a href="index.html" class="logo">
+      <span class="logo-wave"><span></span><span></span><span></span><span></span></span>
+      Audioscape
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="catalog.html">Catalog</a>
+      <a href="account.html" class="active">Account</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Open menu">☰</button>
+  </div>
+</header>
+
+<main class="container section">
+
+  <!-- ============ For signed-out visitors: log in / sign up / reset password ============ -->
+  <div id="auth-block" style="max-width:420px; margin:0 auto;">
+    <div class="card">
+      <div style="display:flex; gap:16px; margin-bottom:20px; border-bottom:1px solid var(--line); padding-bottom:12px;">
+        <button class="btn-tab active" data-form="login-form" style="background:none;border:none;color:var(--paper);font-weight:600;cursor:pointer;">Log in</button>
+        <button class="btn-tab" data-form="register-form" style="background:none;border:none;color:var(--muted);font-weight:600;cursor:pointer;">Sign up</button>
+        <button class="btn-tab" data-form="reset-form" style="background:none;border:none;color:var(--muted);font-weight:600;cursor:pointer;">Forgot password?</button>
+      </div>
+
+      <form id="login-form">
+        <div class="field"><label for="login-email">Email</label><input type="email" id="login-email" name="email" required></div>
+        <div class="field"><label for="login-password">Password</label><input type="password" id="login-password" name="password" required></div>
+        <div class="form-error"></div>
+        <button type="submit" class="btn btn-primary btn-block">Log in</button>
+      </form>
+
+      <form id="register-form" style="display:none;">
+        <div class="field"><label for="reg-name">Name</label><input type="text" id="reg-name" name="name" required></div>
+        <div class="field"><label for="reg-email">Email</label><input type="email" id="reg-email" name="email" required></div>
+        <div class="field"><label for="reg-password">Password</label><input type="password" id="reg-password" name="password" minlength="8" required></div>
+        <div class="form-error"></div>
+        <p class="form-note">At least 8 characters.</p>
+        <button type="submit" class="btn btn-primary btn-block">Create account</button>
+      </form>
+
+      <form id="reset-form" style="display:none;">
+        <div class="field"><label for="reset-email">Email</label><input type="email" id="reset-email" name="email" required></div>
+        <div class="form-error"></div>
+        <p class="form-note" id="reset-note">We'll email you a link to reset your password.</p>
+        <button type="submit" class="btn btn-primary btn-block">Send reset link</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============ For signed-in users: dashboard ============ -->
+  <div id="dashboard-block" class="account-layout" style="display:none;">
+    <nav class="account-nav">
+      <a href="#" data-tab="panel-library" class="active">My library</a>
+      <a href="#" data-tab="panel-orders">Order history</a>
+      <a href="#" data-tab="panel-profile">Profile</a>
+    </nav>
+
+    <div>
+      <section id="panel-library" class="account-panel">
+        <h2>My library</h2>
+        <p>All the books you've purchased, with their download links.</p>
+        <div id="library-list" style="margin-top:20px;"></div>
+      </section>
+
+      <section id="panel-orders" class="account-panel" style="display:none;">
+        <h2>Order history</h2>
+        <div class="card" style="margin-top:16px;">
+          <div class="order-line"><span class="item-name">Order #A1F92 · Jul 2, 2026</span><span class="badge">Paid</span></div>
+        </div>
+      </section>
+
+      <section id="panel-profile" class="account-panel" style="display:none;">
+        <h2>Profile</h2>
+        <div class="card" style="margin-top:16px; max-width:420px;">
+          <div class="field"><label>Name</label><input type="text" id="profile-name" placeholder="Your name"></div>
+          <div class="field"><label>Email</label><input type="email" id="profile-email" placeholder="you@example.com"></div>
+          <button class="btn btn-secondary">Save changes</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p class="footer-fine">© 2026 Audioscape. Connection secured with SSL.</p>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+<script>
+  // Switch between log in / sign up / reset password tabs
+  document.querySelectorAll('.btn-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.btn-tab').forEach(b => { b.classList.remove('active'); b.style.color = 'var(--muted)'; });
+      btn.classList.add('active'); btn.style.color = 'var(--paper)';
+      ['login-form','register-form','reset-form'].forEach(id => {
+        document.getElementById(id).style.display = (id === btn.dataset.form) ? 'block' : 'none';
+      });
+    });
+  });
+
+  // Open the right tab based on ?mode=login|register|reset
+  const mode = new URLSearchParams(location.search).get('mode');
+  if (mode) {
+    const map = { login: 'login-form', register: 'register-form', reset: 'reset-form' };
+    document.querySelector(`.btn-tab[data-form="${map[mode]}"]`)?.click();
+  }
+
+  // Check auth status: show the dashboard or the login form.
+  // /api/me should return 200 with user data if the session is valid.
+  (async () => {
+    try {
+      const res = await fetch(`${API_BASE}/me`, { credentials: 'include' });
+      if (res.ok) {
+        document.getElementById('auth-block').style.display = 'none';
+        document.getElementById('dashboard-block').style.display = 'grid';
+      }
+    } catch (e) { /* stay on the login form */ }
+  })();
+</script>
+</body>
+</html>

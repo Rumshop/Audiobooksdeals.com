@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order confirmed — Audioscape</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="bar container">
+    <a href="index.html" class="logo">
+      <span class="logo-wave"><span></span><span></span><span></span><span></span></span>
+      Audioscape
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="catalog.html">Catalog</a>
+      <a href="account.html">Account</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Open menu">☰</button>
+  </div>
+</header>
+
+<main class="container">
+  <div class="confirm-wrap">
+    <div class="confirm-icon">✓</div>
+    <h1>Payment successful</h1>
+    <p style="margin-top:12px;">We've sent your download link to <strong id="confirm-email">your email</strong>. It's also shown below and saved in your account.</p>
+
+    <div class="download-card" id="download-card">
+      <div>
+        <div style="color:var(--paper); font-weight:600;" id="confirm-title">Loading your order…</div>
+        <div style="color:var(--muted); font-size:0.85rem;" id="confirm-order-id"></div>
+      </div>
+      <a href="#" class="btn btn-primary" id="download-link">Download</a>
+    </div>
+
+    <p class="form-note">For security, this download link expires after a limited time. If it expires, your book will still be waiting in your account.</p>
+
+    <div class="hero-actions" style="justify-content:center; margin-top:24px;">
+      <a href="account.html" class="btn btn-secondary">Go to my account</a>
+      <a href="catalog.html" class="btn btn-secondary">Keep browsing</a>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p class="footer-fine">© 2026 Audioscape. Connection secured with SSL.</p>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+<script>
+  // Fetch order details using order= from the query string to show the book and link.
+  (async () => {
+    const orderId = new URLSearchParams(location.search).get('order');
+    if (!orderId) return;
+    try {
+      const res = await fetch(`${API_BASE}/orders/${orderId}`, { credentials: 'include' });
+      const order = await res.json();
+      document.getElementById('confirm-title').textContent = order.bookTitle;
+      document.getElementById('confirm-order-id').textContent = `Order #${order.id}`;
+      document.getElementById('confirm-email').textContent = order.email;
+      document.getElementById('download-link').href = order.downloadUrl;
+    } catch (e) {
+      document.getElementById('confirm-title').textContent = 'Could not load your order details';
+    }
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catalog — Audioscape</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="bar container">
+    <a href="index.html" class="logo">
+      <span class="logo-wave"><span></span><span></span><span></span><span></span></span>
+      Audioscape
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="catalog.html" class="active">Catalog</a>
+      <a href="account.html">Account</a>
+    </nav>
+    <div style="display:flex; gap:10px; align-items:center;">
+      <a href="account.html" class="icon-btn">Log in</a>
+      <button class="nav-toggle" aria-label="Open menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main class="container section">
+  <h1 style="margin-bottom:24px;">Audiobook catalog</h1>
+
+  <div class="search-bar">
+    <input type="search" id="search-input" placeholder="Search by title or author…">
+  </div>
+
+  <div class="catalog-layout">
+    <aside class="filters">
+      <div class="filter-group">
+        <label>Genre</label>
+        <div class="chip-list">
+          <span class="chip active" data-genre="all">All</span>
+          <span class="chip" data-genre="fiction">Fiction</span>
+          <span class="chip" data-genre="nonfiction">Non-fiction</span>
+          <span class="chip" data-genre="scifi">Sci-Fi</span>
+          <span class="chip" data-genre="mystery">Mystery</span>
+        </div>
+      </div>
+      <div class="filter-group">
+        <label>Duration</label>
+        <div class="chip-list">
+          <span class="chip">Under 5 hr</span>
+          <span class="chip">5–10 hr</span>
+          <span class="chip">10+ hr</span>
+        </div>
+      </div>
+    </aside>
+
+    <div>
+      <div class="book-grid" id="book-grid">
+        <!-- Populated via GET /api/books, see assets/js/main.js -->
+        <p>Loading…</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p class="footer-fine">© 2026 Audioscape. Connection secured with SSL. Payments processed by PayPal.</p>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>

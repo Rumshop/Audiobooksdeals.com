@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Audioscape — audiobooks for quiet evenings</title>
+<meta name="description" content="An audiobook store with instant delivery of your download link after checkout.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="bar container">
+    <a href="index.html" class="logo">
+      <span class="logo-wave"><span></span><span></span><span></span><span></span></span>
+      Audioscape
+    </a>
+    <nav class="nav-links">
+      <a href="index.html" class="active">Home</a>
+      <a href="catalog.html">Catalog</a>
+      <a href="account.html">Account</a>
+    </nav>
+    <div style="display:flex; gap:10px; align-items:center;">
+      <a href="account.html" class="icon-btn">Log in</a>
+      <button class="nav-toggle" aria-label="Open menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <div>
+      <span class="eyebrow">Audiobooks · instant access</span>
+      <h1>Stories for the dark, the commute, and the quiet.</h1>
+      <p style="margin-top:16px; font-size:1.05rem; max-width:480px;">
+        Buy a book and get your download link by email within a minute.
+        No subscriptions, no extra clicks.
+      </p>
+      <div class="hero-actions">
+        <a href="catalog.html" class="btn btn-primary">Browse the catalog</a>
+        <a href="account.html" class="btn btn-secondary">My books</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="bars"></div>
+    </div>
+  </section>
+
+  <div class="wave-divider"></div>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>Currently trending</h2>
+      <a href="catalog.html">See full catalog →</a>
+    </div>
+    <div class="book-grid" id="home-grid">
+      <a class="book-card" href="checkout.html?book=1">
+        <div class="book-cover"><div class="mini-bars"></div></div>
+        <div class="book-body">
+          <div class="book-title">The Quiet Ocean</div>
+          <div class="book-author">Anna Verest</div>
+          <div class="book-meta"><span class="book-duration">7 hr 42 min</span><span class="book-price">$9.99</span></div>
+        </div>
+      </a>
+      <a class="book-card" href="checkout.html?book=2">
+        <div class="book-cover"><div class="mini-bars"></div></div>
+        <div class="book-body">
+          <div class="book-title">A City Without a Map</div>
+          <div class="book-author">Igor Lunin</div>
+          <div class="book-meta"><span class="book-duration">5 hr 10 min</span><span class="book-price">$7.49</span></div>
+        </div>
+      </a>
+      <a class="book-card" href="checkout.html?book=3">
+        <div class="book-cover"><div class="mini-bars"></div></div>
+        <div class="book-body">
+          <div class="book-title">Letters From Nowhere</div>
+          <div class="book-author">Marie Sol</div>
+          <div class="book-meta"><span class="book-duration">9 hr 05 min</span><span class="book-price">$11.99</span></div>
+        </div>
+      </a>
+      <a class="book-card" href="checkout.html?book=4">
+        <div class="book-cover"><div class="mini-bars"></div></div>
+        <div class="book-body">
+          <div class="book-title">Northern Light</div>
+          <div class="book-author">Paul Gritz</div>
+          <div class="book-meta"><span class="book-duration">6 hr 20 min</span><span class="book-price">$8.99</span></div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <div class="wave-divider"></div>
+
+  <section class="section" style="text-align:center;">
+    <h2>How it works</h2>
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:32px; text-align:left;">
+      <div class="card"><h3>1. Pick a book</h3><p>Search by genre, author, or title in the catalog.</p></div>
+      <div class="card"><h3>2. Pay with PayPal</h3><p>Cards linked to PayPal are supported — no PayPal account required.</p></div>
+      <div class="card"><h3>3. Get your link by email</h3><p>A unique download link arrives right after checkout and stays saved in your account.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="logo"><span class="logo-wave"><span></span><span></span><span></span><span></span></span>Audioscape</div>
+      <div class="footer-links">
+        <a href="catalog.html">Catalog</a>
+        <a href="account.html">Account</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Privacy Policy</a>
+      </div>
+    </div>
+    <p class="footer-fine">© 2026 Audioscape. Connection secured with SSL. Payments processed by PayPal.</p>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>

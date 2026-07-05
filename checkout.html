@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout — Audioscape</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<!-- PayPal JS SDK: replace YOUR_CLIENT_ID with your real Client ID from paypal.com/developer -->
+<script src="https://www.paypal.com/sdk/js?client-id=YOUR_CLIENT_ID&currency=USD"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="bar container">
+    <a href="index.html" class="logo">
+      <span class="logo-wave"><span></span><span></span><span></span><span></span></span>
+      Audioscape
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="catalog.html">Catalog</a>
+      <a href="account.html">Account</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Open menu">☰</button>
+  </div>
+</header>
+
+<main class="container section">
+  <h1 style="margin-bottom:32px;">Checkout</h1>
+
+  <div class="checkout-layout">
+    <div>
+      <div class="card">
+        <h3>Where should we send your download link?</h3>
+        <div class="field" style="margin-top:16px;">
+          <label for="checkout-email">Email</label>
+          <input type="email" id="checkout-email" placeholder="you@example.com" required>
+          <div class="form-error"></div>
+          <p class="form-note">We'll send a unique download link to this address right after payment. It will also be saved in your account.</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:20px;">
+        <h3>Payment</h3>
+        <p style="margin-top:8px;">Payments are processed through PayPal. Debit and credit cards linked to PayPal are supported — a PayPal account isn't required.</p>
+        <div id="paypal-button-container"></div>
+        <div class="trust-row">
+          <span>🔒 Connection secured with SSL</span>
+          <span>🛡️ Your card details never touch our servers</span>
+        </div>
+      </div>
+    </div>
+
+    <aside class="card" id="order-summary-wrap">
+      <h3>Your order</h3>
+      <div id="order-summary" style="margin-top:16px;">
+        <p>Loading…</p>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p class="footer-fine">© 2026 Audioscape. Connection secured with SSL. Payments processed by PayPal.</p>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>
